@@ -74,6 +74,12 @@ Honesty matters more than hype, especially for an alpha:
 - **No security audit.** The sandbox design is serious, but nobody
   independent has reviewed it. Do not run untrusted binaries expecting
   OpenNTX to contain them.
+- **Storage is not deduplicated yet.** Each app currently gets its own
+  Wine prefix (300–500 MB of duplicated system DLLs per app). The planned
+  fix is an overlay design: one shared read-only base prefix, with only
+  each app's differences stored in its own writable layer — the same
+  layering containers use. That also makes resetting an app to a clean
+  state a matter of dropping its layer.
 - **One maintainer, no funding.** Development paused in June 2026 (see
   below).
 
@@ -100,9 +106,11 @@ directly to:
 2. **A real compatibility test matrix** — run the top Windows applications
    Linux users actually ask for, publish the results, and ship curated
    profiles for the ones that work.
-3. **Graphics integration** — replace the window stub with real mapping so
+3. **Overlay storage** — shared base prefix plus per-app writable layers,
+   so ten apps cost little more disk than one.
+4. **Graphics integration** — replace the window stub with real mapping so
    sandboxed apps integrate with the desktop properly.
-4. **Regular releases** — the goal is a boring, dependable alpha that
+5. **Regular releases** — the goal is a boring, dependable alpha that
    early adopters can install, break, and report against.
 
 The near-term goal is deliberately narrow: **make 10 popular Windows
